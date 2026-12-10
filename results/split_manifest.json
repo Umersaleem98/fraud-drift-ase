@@ -1,0 +1,39 @@
+{
+  "rows": 1852394,
+  "features": [
+    "count_5m",
+    "mean_log_amt_5m",
+    "count_60m",
+    "mean_log_amt_60m",
+    "log_gap",
+    "log_amount",
+    "hour_sin",
+    "hour_cos",
+    "weekday",
+    "category"
+  ],
+  "cut": "2020-03-06 07:15:34.200000",
+  "partitions": {
+    "fit": {
+      "rows": 1037340,
+      "positives": 5968,
+      "prevalence": 0.005753176393467908,
+      "start": "2019-01-01 00:00:18",
+      "end": "2020-03-06 07:15:17"
+    },
+    "validation": {
+      "rows": 259335,
+      "positives": 1538,
+      "prevalence": 0.005930553145545337,
+      "start": "2020-03-06 07:16:43",
+      "end": "2020-06-21 12:13:37"
+    },
+    "test": {
+      "rows": 555719,
+      "positives": 2145,
+      "prevalence": 0.0038598644278853163,
+      "start": "2020-06-21 12:14:25",
+      "end": "2020-12-31 23:59:34"
+    }
+  }
+}

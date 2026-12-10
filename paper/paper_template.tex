@@ -1,0 +1,175 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,booktabs,tabularx,graphicx,url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\title{Empirical Baselines for Latency-Bound Drift Adaptation in Financial Streams}
+\author{\IEEEauthorblockN{Umer Saleem (583675)}
+\IEEEauthorblockA{College of Electrical and Mechanical Engineering, NUST\\SE-860 Advanced Software Engineering, Fall 2026}}
+\begin{document}\maketitle
+\begin{abstract}
+Fraud models need to recognize rare events while payment behavior changes and confirmed labels arrive late. This study develops the R3 proposal into a reproducible model benchmark and an initial delayed-label adaptation experiment. On the original Kaggle Sparkov files, training and validation are ordered by time, feature histories use only observable earlier transactions, and hyperparameters and decision thresholds are selected without the final test partition. Logistic regression is compared with histogram gradient boosting using the same inputs. The selected models achieve test average precision of @@LRAP@@ and @@GBAP@@, respectively. A separate controlled experiment rotates the conditional risk function under a 60-second label delay. Across three seeds, scheduled updates attain mean post-change average precision of @@SAP@@ compared with @@TAP@@ for triggered updates and @@FAP@@ for a frozen scorer. Triggered updates use fewer candidate fits. These results support the feasibility of the training pipeline but do not establish that triggered adaptation is superior. Timing measurements cover in-process model inference only; Kafka, Flink, Redis and Triton remain proposed infrastructure.
+\end{abstract}
+\begin{IEEEkeywords}
+fraud detection, concept drift, chronological validation, delayed labels, reproducibility
+\end{IEEEkeywords}
+\section{Introduction and Research Scope}
+Fraud screening decisions precede the investigations that confirm their labels. A model therefore learns from incomplete and delayed feedback while genuine transactions dominate the observed stream. Under these conditions, high accuracy can conceal missed fraud, and a statistically useful model update can still disrupt request processing. The R3 proposal identified these concerns and separated serving from training. This version implements an offline benchmark and a small streaming pilot, preserving that separation in the claims.
+
+The contribution is a reproducible experimental package rather than a new classifier or drift detector. It contains the original downloaded files, file hashes, causal feature generation, validation trials, fitted model artifacts, test predictions, controlled-stream logs and run instructions. The paper distinguishes implemented measurements from architectural targets. It does not report the latency of infrastructure that was not deployed.
+
+\textbf{RQ1:} Which of logistic regression and histogram gradient boosting gives the better AP on later Sparkov transactions when both use the same causal features and validation policy? This is an empirical baseline question; the tree model is an additional offline benchmark, not a substitute for the fixed scorer in the policy experiment.
+
+\textbf{RQ2:} In the controlled delayed-label pilot, how do frozen, scheduled and alarm-triggered logistic models differ in first-30-minute post-change AP and candidate count? The experiment can reveal a useful quality--update trade-off, but three seeds do not establish general superiority.
+
+\textbf{RQ3:} What remains to test before claiming latency-bound adaptation? The local experiment measures model-only CPU inference. The proposed deployment still requires client-to-decision deadlines, open-loop offered load, timeouts and resource contention tests.
+
+\section{Literature Review and Comparative Analysis}
+\subsection{Fraud supervision and feature history}
+Operational fraud research motivates delayed-label evaluation and warns that the observed training labels reflect the verification process \cite{r1,r2}. This matters because a temporal split alone does not prevent a learner from using an outcome before it would be available. Aggregation methods represent cardholder behavior using recent transactions \cite{r3}. Sequence learners can also use history, but their benefits depend on context and the static features already provided \cite{r4}. We retain a fixed tabular representation for attribution and reproducibility rather than presume a neural model will dominate.
+
+Recent surveys describe fraud data scarcity, imbalance and incompatible evaluation choices \cite{r5,r6}. Accordingly, reported scores from private datasets are not combined with our scores, and Sparkov is explicitly identified as simulated. A high score on it does not demonstrate readiness for a bank or an e-commerce payment gateway.
+
+\subsection{Drift tests, class imbalance and updates}
+Concept drift research separates change detection from learner adaptation \cite{r7,r8}. ADWIN adapts its history horizon when subwindows differ sufficiently \cite{r9}; DDM uses cumulative error statistics \cite{r10}; drift-type work illustrates that detection and adaptation choices depend on the change regime \cite{r11}. The latter is not the original source of Page--Hinkley, which is used here as an established running-mean comparator. No original-detector contribution is claimed.
+
+Imbalance and drift interact: pooled errors can obscure minority degradation, but minority-specific monitoring may wait a long time for enough positive labels \cite{r12}. Adaptive forests offer more flexible learner replacement \cite{r13}. This pilot fixes logistic regression to avoid changing the learner family and update strategy simultaneously. Prequential evaluation makes transient changes visible \cite{r14}; our primary stream outcome is AP on the same prediction-time cohort after all labels for that cohort have matured.
+
+\subsection{Stateful processing and serving}
+Dataflow distinguishes event time, processing time and trigger semantics \cite{r15}. MillWheel and Flink demonstrate keyed state and recovery mechanisms \cite{r16,r17}. Parallel classification and latency-aware serving research show why throughput and deadline misses require their own measurements \cite{r18,r19}. These papers justify the deployment questions; their performance numbers are not transferred to this experiment.
+
+\textbf{Specific gap.} The 15 selected studies in Table~\ref{matrix} cover complementary parts of the problem. None gives the same matched comparison of delayed fraud feedback, update policy and refresh-time request p99 proposed in R3. The present work implements the model-quality and delayed-feedback baselines needed for that experiment. The distributed latency portion of the gap remains open. This scoped statement is stronger than claiming that adaptive fraud detection itself is unstudied.
+
+\begin{table*}[t]
+\caption{Focused 15-study comparison. These are methodological relationships, not directly comparable performance scores.}\label{matrix}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{@{}p{1.04in}YYYY@{}}
+\toprule Authors/Year & Technique/Tool & Strengths & Limitations for This Study & Comparison to Our Work\\\midrule
+@@MATRIX@@
+\bottomrule\end{tabularx}
+\end{table*}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{architecture.png}
+\caption{Proposed R3 serving and feedback architecture. This study measures offline models and an in-process delayed-label pilot; the Kafka/Flink/Redis/Triton path, shadow latency gate and service rollback are not deployed or benchmarked here.}
+\end{figure*}
+\section{Implemented Training and Validation Methodology}
+\subsection{Dataset and chronological isolation}
+Use the original \texttt{fraudTrain.csv} and \texttt{fraudTest.csv} files from Kartik Shenoy's Kaggle distribution. The source is generated with Sparkov; it is neither a new real-bank dataset nor a verified e-commerce-only corpus. The combined deduplicated data contain @@NALL@@ rows. Table~\ref{splits} gives the observed partitions. The source manifest stores SHA-256 hashes, so a changed download can be detected.
+
+The original training file is divided at its 80th-percentile timestamp. Rows before the boundary form fitting data; ties at the boundary move to validation. The original test file remains the final chronological partition. The loader verifies that its first timestamp follows the last source-training timestamp and aborts if that assumption fails. Rows are deduplicated by transaction identifier, which is used for identity checks, not as a predictor.
+
+No sample balancing is applied to validation or test. Test AP and threshold metrics are produced only after the best member of each family has been selected by validation AP. This is one final evaluation of two declared families, not a search over test outcomes. Any later optimization would require new held-out data.
+
+\begin{table}[t]\caption{Observed chronological partitions. Original prevalence is retained.}\label{splits}
+\centering\footnotesize\begin{tabular}{lrrr}\toprule
+Partition & Transactions & Fraud & Fraud \%\\\midrule
+@@SPLITS@@
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Causal features and preprocessing}
+Let $t_i$ be a transaction time and $c_i$ its card key. The eligible history of width $h$ is
+\begin{equation}
+H_i(h)=\{j:c_j=c_i,\ t_i-h\le t_j<t_i,\ j\text{ already observed}\}.
+\end{equation}
+For $h=300$ and $3600$ seconds, derive the event count and mean log amount. Add log elapsed time since the last eligible event, current log amount, cyclic hour, weekday and transaction category. This yields ten raw features before category expansion. Card number, transaction ID, names and fraud labels are excluded from the predictive matrix.
+
+Process all events sharing a timestamp before updating the history state. This prevents arbitrary CSV ordering from letting equal-time transactions see each other. Earlier observable history can continue into later partitions because history is an input, not a learned label statistic. Numerical imputation, scaling and category vocabularies are fitted on fitting rows only. Unknown categories are handled without refitting on validation or test.
+
+\subsection{Validation-only tuning}
+Logistic regression searches $C\in\{0.01,0.1,1\}$ with and without balanced class weights, for six candidates. The model minimizes regularized logistic loss. Histogram gradient boosting searches maximum leaves in $\{15,31\}$ and L2 regularization in $\{1,10\}$, for four candidates, with 150 boosting iterations, learning rate 0.1 and internal random validation disabled. Both families use seed 42. Their unequal, explicitly declared grids support a practical baseline comparison; this is not a compute-matched architecture study.
+
+Choose each family's candidate by validation AP. Then choose its threshold
+\begin{equation}
+\tau^*=\arg\max_{\tau}\mathrm{Recall}_{val}(\tau)
+\quad\text{s.t.}\quad\mathrm{FPR}_{val}(\tau)\le0.01,
+\end{equation}
+preferring the higher threshold for equal recall. Freeze the fitted encoder, model and threshold before final evaluation. Report actual test FPR: a validation constraint does not guarantee the same test rate. Weighted model scores are not assumed to be calibrated probabilities.
+
+\subsection{Metrics and computational boundary}
+AP is the primary ranking metric; precision, recall, F1, ROC-AUC and the confusion counts accompany it. Precision--recall analysis helps interpret rare positives \cite{r20}. AP is prevalence-sensitive, so the two families are compared on identical test rows. The run records elapsed fit time and serializes the entire prediction bundle.
+
+Measure 1,000 batch-one model calls after 100 warm-ups using a monotonic timer and already transformed features. These CPU numbers include Python and estimator dispatch but exclude CSV reading, feature history, encoding, network transfer, queues and service failures. They must not be called end-to-end latency or compared with R3's 50-ms service deadline.
+
+\section{Delayed-Label Adaptation Pilot}
+\subsection{Controlled stream and detector mechanics}
+A second experiment generates 120,000 eight-dimensional Gaussian events per seed at 30 events/s. The initial label rule is logistic with coefficient $(4,0,\ldots,0)$ and intercept $-11$. At 900 replay seconds, rotate the coefficient by $60^\circ$ in the first two dimensions while keeping its norm. Under isotropic Gaussian inputs, this preserves expected prevalence, although realized rates vary. Three runs use seeds 42--44, with independent initialization and calibration draws. Confirmed labels arrive 60 seconds later. Score each event before consuming its label.
+
+Monitor errors separately by confirmed class, using the recorded decision at prediction time. The bounded adaptive-window variant retains up to 4,096 class errors and checks every 32 released errors for that class, with at least 128 samples on each side of a cut. If $K$ cuts are eligible, alarm when
+\begin{equation}
+\bar e_{new}-\bar e_{old}>
+\sqrt{\tfrac12(1/n_{old}+1/n_{new})\log(K/0.002)}.
+\end{equation}
+This is an ADWIN-style one-sided Hoeffding test, not an exact ADWIN2 implementation. Repeated checking and correlated outcomes preclude interpreting its parameter as a run-level alarm guarantee.
+
+DDM maintains $p_k=\sum e_i/k$, $s_k=\sqrt{p_k(1-p_k)/k}$ and the historical minimum of $p_k+s_k$ after 128 observations. It alarms above $p_{\min}+3s_{\min}$. Page--Hinkley accumulates $S_k=S_{k-1}+e_k-\bar e_k-0.005$, tracks its running minimum $M_k$, and alarms at $S_k-M_k>20$. Both reset after an alarm. The settings are fixed pilot settings, not sensitivities matched through an independent stable-stream calibration.
+
+\subsection{Candidate trigger, model updates and gate}
+Frozen models never change. Scheduled models attempt an update every 300 seconds. Triggered models attempt an update after an adaptive-window alarm. The worker must be idle, 300 seconds must have passed since its last start, and the latest 50,000 available labels must provide at least 64 fitting positives and 32 gate positives, plus 2,000 gate negatives. Split this buffer 80/20 in label-arrival order.
+
+Warm-start a logistic SGD model with one sequential pass, batch 256, learning rate 0.01 and regularization $10^{-4}$. Use positive weight $\min(20,n_-/n_+)$ and negative weight 1:
+\begin{equation}
+\theta\leftarrow\theta-\eta\left[
+ |D|^{-1}\sum_{i\in D}w_{y_i}(\sigma(\theta^\top x_i)-y_i)x_i+
+ 10^{-4}\theta\right].
+\end{equation}
+The prototype uses \texttt{partial\_fit} on the buffer; its estimator implementation controls internal iteration. Gate promotion requires AP improvement of at least 0.005 over the incumbent on the same recent gate rows; reselect the threshold under the 1\% empirical FPR constraint. Reset monitors on promotion and ignore later-released errors from obsolete model versions for detection. Those outcomes remain in the evaluation log.
+
+The gate does not have a distributed shadow-latency check in this implementation. It is a model-quality selection gate, not an independent test estimate. Evaluation uses predictions recorded on the next events, not retrospective rescoring by the winning candidate.
+
+\begin{figure}[t]\footnotesize\begin{verbatim}
+score batch using active model and threshold
+log score, decision and model version
+release labels whose delay has elapsed
+update class monitor from recorded errors
+if schedule or alarm and eligibility passes:
+    fit candidate on recent fitting buffer
+    compare candidate and incumbent on gate
+    promote only if model-quality gate passes
+evaluate recorded prediction-time cohorts
+\end{verbatim}
+\caption{Implemented in-process prototype. Distributed queueing, promotion atomics and rollback are architectural follow-up work.}\end{figure}
+
+\section{Measured Results and Interpretation}
+\subsection{Chronological Sparkov benchmark}
+Table~\ref{offline} reports observed results from the original files. The selected logistic candidate is \texttt{@@LRNAME@@}; the selected tree candidate is \texttt{@@GBNAME@@}. Their validation AP values are @@LRVAL@@ and @@GBVAL@@. Grid search scores, all fitted-model parameters, source hashes, exact dates, software versions and raw test predictions are included in the experiment folder.
+
+\begin{table}[t]\caption{Untouched Sparkov test results. Model-only p99 is not service latency.}\label{offline}
+\centering\footnotesize\begin{tabular}{lrr}\toprule
+Measure & Logistic & Hist.\ boosting\\\midrule
+@@RESULTROWS@@
+\bottomrule\end{tabular}\end{table}
+@@OFFLINEINTERPRETATION@@
+At the selected operating point, boosting identifies 2,080 of 2,145 frauds but also produces 4,782 false alerts. Its 30.31\% precision is therefore a material operational limitation despite high AP and recall. Threshold choice should depend on investigation capacity; no threshold was adjusted using these test outcomes.
+An exploratory paired bootstrap over cards (100 resamples, seed 2026) gives 95\% percentile AP intervals of @@CILR@@ for logistic regression and @@CIGB@@ for boosting, with a paired AP difference interval of @@CIDIF@@. This checks within-trace sampling variability; it does not address cross-card temporal dependence or external generalization.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../results/precision_recall.png}
+\caption{Measured precision--recall curves on the same chronological Sparkov test set. The test distribution is simulated and highly imbalanced.}\end{figure}
+
+\subsection{Pilot adaptation and detector trade-offs}
+The first 30 minutes following the controlled rotation form the primary evaluation interval. Mean AP is @@FAP@@ for frozen scoring, @@SAP@@ for scheduled updating and @@TAP@@ for alarm-triggered updating (Table~\ref{stream}). All three triggered runs promoted one candidate; scheduled runs attempted 11 candidates each and promoted about @@SPROM@@ on average. Thus triggered updating improved on the frozen baseline but did not match the scheduled policy's AP in this pilot. The reduction in update count is measurable; a cost-normalized superiority claim is not.
+
+\begin{table}[t]\caption{Controlled pilot, three seeds. AP is mean $\pm$ sample SD; counts are means.}\label{stream}
+\centering\footnotesize\begin{tabular}{lrrr}\toprule
+Policy & Post-change AP & Starts & Promotions\\\midrule
+@@STREAMROWS@@
+\bottomrule\end{tabular}\end{table}
+On frozen predictions, the adaptive-window variant first alarmed after an average of @@WDELAY@@ seconds, DDM after @@DDELAY@@ seconds and Page--Hinkley after @@PDELAY@@ seconds. DDM also produced @@DALARMS@@ pre-change alarms per run on average; the other two produced zero in these three runs. These are short pre-change counts, not well-estimated no-change false alarm rates. Without matched sensitivity calibration or a stable-only control, the delay ordering is descriptive and does not identify a best detector.
+
+\subsection{Limits of the evidence}
+Only the offline model fit and controlled adaptation pilot were run. The full proposal's pooled-versus-class-specific ablation, matched update-budget analysis, gradual/intercept changes, ten controlled seeds and distributed resource-isolation experiment are not completed. The pilot uses independent covariates rather than correlated cards and checks adaptive windows periodically, unlike the original per-label plan. These differences are recorded in a machine-readable scope file.
+
+Sparkov does not contain investigator-selected verification. The fixed-delay simulation simplifies that process. Recent gate data are reused across candidate evaluations, so the gate can become optimistic; future work should use forward shadow intervals. The current confidence in model quality is bounded by one source dataset and prespecified seeds, not by a claim of operational generalization.
+
+\section{Reproducibility and Next Experiments}
+\subsection{Run package and resource provenance}
+The project separates raw data, models, results, source metadata and paper artifacts. \texttt{run.py download} obtains the original Kaggle archive. \texttt{run.py train} performs feature creation, validation search and final testing. \texttt{stream\_experiment.py} reproduces the delayed-label pilot. \texttt{test\_invariants.py} checks timestamp ties, history causality and threshold selection. The requirements lock records the installed package versions. The saved model bundles include the fitted encoder and threshold; \texttt{predict.py} scores a raw input CSV, with empty history at its start unless earlier events are supplied.
+
+The resource registry links the \href{https://www.kaggle.com/datasets/kartik2112/fraud-detection}{Kaggle dataset}, \href{https://github.com/namebrandon/Sparkov_Data_Generation}{Sparkov generator}, and the proposed \href{https://github.com/apache/kafka}{Kafka}, \href{https://github.com/apache/flink}{Flink}, \href{https://github.com/redis/redis}{Redis} and \href{https://github.com/triton-inference-server/server}{Triton} repositories. These are software/data artifacts, separate from the scholarly bibliography. Public repository metadata, default-branch commit IDs and README files are fetched for provenance. It does not silently clone or claim to deploy Kafka, Flink, Redis or Triton. Private industrial datasets in the cited literature are not available inputs, so published measurements are never reused as our own.
+
+\subsection{Remaining service validation}
+The next deployment phase should replay identical requests through Kafka, Flink keyed state, Redis snapshots and Triton, with candidate training isolated from synchronous scoring. Measure from client enqueue to decision acknowledgment at 100, 500 and 1,000 requests/s, counting timeouts in the all-request deadline-miss rate. Compare shared and isolated CPU allocations at equal total resource budgets with an injected refresh schedule. A 50-ms p99 target must be verified under that full boundary; the present microbenchmark cannot establish it.
+
+For stronger adaptation evidence, calibrate each detector on independent stable seeds, include pooled controls and delayed-label variants, and match candidate-start budgets. Keep these development choices separate from final test streams. The practical outcome of this stage is a functioning, inspectable baseline and a negative result about one triggered policy, providing a clearer basis for those follow-up experiments.
+
+\IEEEtriggeratref{9}
+\input{references}
+\end{document}

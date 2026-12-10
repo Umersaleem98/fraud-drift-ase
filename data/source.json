@@ -1,0 +1,9 @@
+{
+  "dataset": "Kartik Shenoy / Sparkov simulated transactions",
+  "url": "https://www.kaggle.com/datasets/kartik2112/fraud-detection",
+  "synthetic": true,
+  "sha256": {
+    "fraudTest.csv": "12d553ab19440c752d2531ee1af44bb64f12cc3d3839f1649f19e81c230545f0",
+    "fraudTrain.csv": "fd7139200dbfcbed0b6742bbe05a4f1abce532c4fef20918228a651647a3e75d"
+  }
+}

@@ -1,0 +1,107 @@
+[
+  [
+    "Dal Pozzolo et al. (2018) [1]",
+    "Delayed fraud supervision",
+    "Models label delays and imbalance in operational data.",
+    "Does not compare detector families or refresh-time p99.",
+    "Retains delayed labels; adds matched alarm and serving tests."
+  ],
+  [
+    "Dal Pozzolo et al. (2014) [2]",
+    "Adaptive fraud learning",
+    "Exposes practical training and timing constraints.",
+    "No request-tail comparison during refresh.",
+    "Makes label release and refresh events explicit."
+  ],
+  [
+    "Bahnsen et al. (2016) [3]",
+    "Behavioral aggregates",
+    "Represents individual card activity with compact features.",
+    "No online drift or serving benchmark.",
+    "Uses causal keyed windows across all arms."
+  ],
+  [
+    "Jurgovsky et al. (2018) [4]",
+    "LSTM and static learner",
+    "Compares history representations on fraud data.",
+    "Does not isolate the cost of model refresh.",
+    "Fixes scorer family to isolate adaptation."
+  ],
+  [
+    "Gama et al. (2014) [7]",
+    "Drift adaptation survey",
+    "Distinguishes detection and learner adaptation.",
+    "No fraud-serving latency benchmark.",
+    "Turns the distinction into separate experiments."
+  ],
+  [
+    "Bifet and Gavaldà (2007) [9]",
+    "ADWIN adaptive windows",
+    "Retains a changing reference horizon.",
+    "Depends on timely bounded evidence.",
+    "Tests a specified bounded variant on delayed errors."
+  ],
+  [
+    "Gama et al. (2004) [10]",
+    "DDM cumulative error",
+    "Simple warning and change thresholds.",
+    "Pooled error can hide minority deterioration.",
+    "Tests pooled and per-class inputs."
+  ],
+  [
+    "Li et al. (2024) [11]",
+    "Drift-type adaptation; Page–Hinkley comparator",
+    "Compares adaptation under several change types.",
+    "No full fraud decision-path timing.",
+    "Tests Page–Hinkley on identical delayed streams."
+  ],
+  [
+    "Wang et al. (2018) [12]",
+    "Online imbalance and drift",
+    "Studies interacting class ratios and change.",
+    "Learning quality does not establish serving p99.",
+    "Separates prior and conditional shifts."
+  ],
+  [
+    "Gomes et al. (2017) [13]",
+    "Adaptive Random Forest",
+    "Updates drifting ensemble members.",
+    "Changes both learner and update cost.",
+    "Uses a fixed learner to isolate policy."
+  ],
+  [
+    "Brzezinski and Stefanowski (2017) [14]",
+    "Windowed prequential ROC-AUC",
+    "Reveals transient performance degradation.",
+    "ROC-AUC does not express alert precision.",
+    "Uses rolling AP and thresholded outcomes."
+  ],
+  [
+    "Akidau et al. (2015) [15]",
+    "Dataflow windows and triggers",
+    "Separates event-time semantics from output timing.",
+    "No fraud learning or label delays.",
+    "Uses event time but emits decisions immediately."
+  ],
+  [
+    "Akidau et al. (2013) [16]",
+    "MillWheel persistent keyed state",
+    "Demonstrates state and fault tolerance on continuous anomaly detection.",
+    "Processing latency has a narrower boundary.",
+    "Adds request timing through decision acknowledgment."
+  ],
+  [
+    "Carbone et al. (2017) [17]",
+    "Flink stateful execution",
+    "Documents consistent distributed state management.",
+    "No fraud adaptation or refresh p99.",
+    "Uses keyed features and records queue/compute spans."
+  ],
+  [
+    "Shen et al. (2019) [19]",
+    "Nexus GPU scheduling and batching",
+    "Reports 0.27% latency SLO violations on a 100-GPU video deployment.",
+    "Video inference differs from broker-to-decision fraud scoring.",
+    "Measures the complete scoring path under refresh."
+  ]
+]

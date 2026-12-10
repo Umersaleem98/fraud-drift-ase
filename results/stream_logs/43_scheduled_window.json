@@ -1,0 +1,97 @@
+{
+  "result": {
+    "seed": 43,
+    "policy": "scheduled",
+    "detector": "window",
+    "rows": 120000,
+    "prevalence": 0.006333333333333333,
+    "label_delay_seconds": 60,
+    "postchange_AP": 0.17257088962237147,
+    "postchange_recall": 0.3674698795180723,
+    "alarms": 0,
+    "prechange_alarms": 0,
+    "candidate_starts": 11,
+    "promotions": 9,
+    "blocked_alarms": 2,
+    "first_alarm_delay_seconds": null
+  },
+  "updates": [
+    {
+      "event": 27000,
+      "seconds": 0.004484300000513031,
+      "gain": 0.011671047288313918,
+      "promoted": true
+    },
+    {
+      "event": 36000,
+      "seconds": 0.0065068000003520865,
+      "gain": 0.023123576057480166,
+      "promoted": true
+    },
+    {
+      "event": 45000,
+      "seconds": 0.0063839000004008994,
+      "gain": 0.06689872586935866,
+      "promoted": true
+    },
+    {
+      "event": 54000,
+      "seconds": 0.007188499999756459,
+      "gain": 0.07257369441097966,
+      "promoted": true
+    },
+    {
+      "event": 63000,
+      "seconds": 0.01118510000014794,
+      "gain": 0.33643831317538286,
+      "promoted": true
+    },
+    {
+      "event": 72000,
+      "seconds": 0.007168400000409747,
+      "gain": 0.07421131511149764,
+      "promoted": true
+    },
+    {
+      "event": 81000,
+      "seconds": 0.014645399999608344,
+      "gain": 0.12772913489113696,
+      "promoted": true
+    },
+    {
+      "event": 90000,
+      "seconds": 0.011126399999739078,
+      "gain": -0.0011590858279550975,
+      "promoted": false
+    },
+    {
+      "event": 99000,
+      "seconds": 0.008355099999789672,
+      "gain": 0.0416462157166394,
+      "promoted": true
+    },
+    {
+      "event": 108000,
+      "seconds": 0.007507199999963632,
+      "gain": 0.006023949036803589,
+      "promoted": true
+    },
+    {
+      "event": 117000,
+      "seconds": 0.007020400000328664,
+      "gain": -0.034704715546161835,
+      "promoted": false
+    }
+  ],
+  "alarms": [],
+  "blocked": [
+    {
+      "event": 9000,
+      "reason": "label_support"
+    },
+    {
+      "event": 18000,
+      "reason": "label_support"
+    }
+  ]
+}

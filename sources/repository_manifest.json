@@ -1,0 +1,72 @@
+[
+  {
+    "repository": "namebrandon/Sparkov_Data_Generation",
+    "url": "https://github.com/namebrandon/Sparkov_Data_Generation",
+    "default_branch": "master",
+    "commit": "b5eb45c89d36f2aa4ef16044a42945bed8b96d93",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "usage": "generator provenance only"
+  },
+  {
+    "repository": "apache/kafka",
+    "url": "https://github.com/apache/kafka",
+    "default_branch": "trunk",
+    "commit": "e74cae57d0699f7068594b565c3f9f4608870ed8",
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "usage": "proposed infrastructure; NOT deployed in this benchmark"
+  },
+  {
+    "repository": "apache/flink",
+    "url": "https://github.com/apache/flink",
+    "default_branch": "master",
+    "commit": "a5d46ea96879cca1f00d87dc4f25851ac43d5075",
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "usage": "proposed infrastructure; NOT deployed in this benchmark"
+  },
+  {
+    "repository": "redis/redis",
+    "url": "https://github.com/redis/redis",
+    "default_branch": "unstable",
+    "commit": "7c137d98f920dc946518f79e04866f9cfd03c5f8",
+    "license": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "usage": "proposed infrastructure; NOT deployed in this benchmark"
+  },
+  {
+    "repository": "triton-inference-server/server",
+    "url": "https://github.com/triton-inference-server/server",
+    "default_branch": "main",
+    "commit": "d9296177b27bb47afa1469640bd727bdfed9e64e",
+    "license": {
+      "key": "bsd-3-clause",
+      "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+      "spdx_id": "BSD-3-Clause",
+      "url": "https://api.github.com/licenses/bsd-3-clause",
+      "node_id": "MDc6TGljZW5zZTU="
+    },
+    "usage": "proposed infrastructure; NOT deployed in this benchmark"
+  }
+]

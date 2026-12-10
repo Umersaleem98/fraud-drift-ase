@@ -1,0 +1,25 @@
+{
+  "implementation": "NumPy/scikit-learn in-process prototype",
+  "drift": "abrupt 60-degree equal-norm rotation at 900 s",
+  "rate": 30,
+  "rows": 120000,
+  "delay": 60,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "alarm_check": "window detector every 32 class observations, minimum 128 each side; differs from proposed per-label R3 check and class warmup",
+  "candidate_gate": "AP and FPR checks only; distributed shadow latency gate NOT implemented",
+  "limitations": [
+    "fixed untuned detector settings",
+    "three seeds only",
+    "no stable-only control",
+    "no gradual shift",
+    "no Kafka, Flink, Redis or Triton deployment",
+    "no class-correlation simulation",
+    "distributed shadow gate and rollback not implemented"
+  ],
+  "interpretation": "pilot feasibility, not confirmation of H1-H3",
+  "active_version_filter": true
+}

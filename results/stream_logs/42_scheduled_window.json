@@ -1,0 +1,107 @@
+{
+  "result": {
+    "seed": 42,
+    "policy": "scheduled",
+    "detector": "window",
+    "rows": 120000,
+    "prevalence": 0.0065583333333333335,
+    "label_delay_seconds": 60,
+    "postchange_AP": 0.1829985083449265,
+    "postchange_recall": 0.3333333333333333,
+    "alarms": 1,
+    "prechange_alarms": 0,
+    "candidate_starts": 11,
+    "promotions": 8,
+    "blocked_alarms": 3,
+    "first_alarm_delay_seconds": 500.0
+  },
+  "updates": [
+    {
+      "event": 27000,
+      "seconds": 0.003920000000107393,
+      "gain": -0.008032881204793285,
+      "promoted": false
+    },
+    {
+      "event": 36000,
+      "seconds": 0.005862600000000384,
+      "gain": -0.041979643254727424,
+      "promoted": false
+    },
+    {
+      "event": 45000,
+      "seconds": 0.006457599999521335,
+      "gain": 0.055149989402231966,
+      "promoted": true
+    },
+    {
+      "event": 54000,
+      "seconds": 0.007267399999363988,
+      "gain": 0.12129564726219219,
+      "promoted": true
+    },
+    {
+      "event": 63000,
+      "seconds": 0.0089642000002641,
+      "gain": 0.20590120697968634,
+      "promoted": true
+    },
+    {
+      "event": 72000,
+      "seconds": 0.008738000000448665,
+      "gain": 0.05990349817995466,
+      "promoted": true
+    },
+    {
+      "event": 81000,
+      "seconds": 0.011715599999661208,
+      "gain": 0.009425299234886442,
+      "promoted": true
+    },
+    {
+      "event": 90000,
+      "seconds": 0.007076299999425828,
+      "gain": 0.014364324715512133,
+      "promoted": true
+    },
+    {
+      "event": 99000,
+      "seconds": 0.007504700000026787,
+      "gain": 0.035985743432301376,
+      "promoted": true
+    },
+    {
+      "event": 108000,
+      "seconds": 0.007610200000272016,
+      "gain": 0.009798371952408735,
+      "promoted": true
+    },
+    {
+      "event": 117000,
+      "seconds": 0.010607400000480993,
+      "gain": -0.01076464613639816,
+      "promoted": false
+    }
+  ],
+  "alarms": [
+    {
+      "event": 39912,
+      "release_event": 42000,
+      "time_seconds": 1400.0
+    }
+  ],
+  "blocked": [
+    {
+      "event": 9000,
+      "reason": "label_support"
+    },
+    {
+      "event": 18000,
+      "reason": "label_support"
+    },
+    {
+      "event": 42000,
+      "reason": "cooldown"
+    }
+  ]
+}

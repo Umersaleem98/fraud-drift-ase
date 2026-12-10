@@ -1,0 +1,27 @@
+{
+  "result": {
+    "seed": 42,
+    "policy": "frozen",
+    "detector": "ddm",
+    "rows": 120000,
+    "prevalence": 0.0065583333333333335,
+    "label_delay_seconds": 60,
+    "postchange_AP": 0.052002345213663474,
+    "postchange_recall": 0.15634218289085547,
+    "alarms": 1,
+    "prechange_alarms": 0,
+    "candidate_starts": 0,
+    "promotions": 0,
+    "blocked_alarms": 0,
+    "first_alarm_delay_seconds": 150.0
+  },
+  "updates": [],
+  "alarms": [
+    {
+      "event": 29643,
+      "release_event": 31500,
+      "time_seconds": 1050.0
+    }
+  ],
+  "blocked": []
+}

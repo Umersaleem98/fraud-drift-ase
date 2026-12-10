@@ -1,0 +1,29 @@
+[
+  {
+    "seed": 42,
+    "path": "data\\controlled\\rotation_seed42.npz",
+    "rows": 120000,
+    "positives": 787,
+    "sha256": "d91ab528fae2e404c95caf79e03ce4aabb35ee7466880e097665ce1c499e1761",
+    "shift_seconds": 900,
+    "constant_label_delay_seconds": 60
+  },
+  {
+    "seed": 43,
+    "path": "data\\controlled\\rotation_seed43.npz",
+    "rows": 120000,
+    "positives": 760,
+    "sha256": "0b659d4f5e14aa592ca2c646cba3b8542457480c2714dee28c6c998664f97350",
+    "shift_seconds": 900,
+    "constant_label_delay_seconds": 60
+  },
+  {
+    "seed": 44,
+    "path": "data\\controlled\\rotation_seed44.npz",
+    "rows": 120000,
+    "positives": 799,
+    "sha256": "6640ccbd85f98e27c5f0afc66943eb35bf484b8c757e663d1d4dd00c7c994da2",
+    "shift_seconds": 900,
+    "constant_label_delay_seconds": 60
+  }
+]

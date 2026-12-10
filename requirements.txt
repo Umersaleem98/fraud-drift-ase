@@ -1,0 +1,9 @@
+numpy
+pandas
+scikit-learn
+requests
+matplotlib
+joblib
+reportlab
+python-docx
+pdfplumber

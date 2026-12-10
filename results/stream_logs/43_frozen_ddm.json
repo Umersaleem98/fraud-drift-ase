@@ -1,0 +1,57 @@
+{
+  "result": {
+    "seed": 43,
+    "policy": "frozen",
+    "detector": "ddm",
+    "rows": 120000,
+    "prevalence": 0.006333333333333333,
+    "label_delay_seconds": 60,
+    "postchange_AP": 0.043099838678805964,
+    "postchange_recall": 0.15963855421686746,
+    "alarms": 7,
+    "prechange_alarms": 5,
+    "candidate_starts": 0,
+    "promotions": 0,
+    "blocked_alarms": 0,
+    "first_alarm_delay_seconds": 200.0
+  },
+  "updates": [],
+  "alarms": [
+    {
+      "event": 2433,
+      "release_event": 4500,
+      "time_seconds": 150.0
+    },
+    {
+      "event": 2742,
+      "release_event": 4800,
+      "time_seconds": 160.0
+    },
+    {
+      "event": 3222,
+      "release_event": 5100,
+      "time_seconds": 170.0
+    },
+    {
+      "event": 5114,
+      "release_event": 7200,
+      "time_seconds": 240.0
+    },
+    {
+      "event": 6865,
+      "release_event": 8700,
+      "time_seconds": 290.0
+    },
+    {
+      "event": 30950,
+      "release_event": 33000,
+      "time_seconds": 1100.0
+    },
+    {
+      "event": 31640,
+      "release_event": 33600,
+      "time_seconds": 1120.0
+    }
+  ],
+  "blocked": []
+}

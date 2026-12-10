@@ -1,0 +1,40 @@
+[
+  {
+    "family": "logistic",
+    "name": "logistic_C1.0_None",
+    "validation_ap": 0.5778470081370679,
+    "threshold": 0.059636592864990234,
+    "fit_seconds": 1.1762470000003304,
+    "average_precision": 0.5301808685743198,
+    "roc_auc": 0.9317724914371434,
+    "precision": 0.2483402117351516,
+    "recall": 0.6452214452214452,
+    "f1": 0.3586421352682042,
+    "fpr": 0.007567190655630503,
+    "tn": 549385,
+    "fp": 4189,
+    "fn": 761,
+    "tp": 1384,
+    "model_only_p50_ms": 0.0831,
+    "model_only_p99_ms": 0.1433
+  },
+  {
+    "family": "hist_gradient_boosting",
+    "name": "hist_leaves31_l210.0",
+    "validation_ap": 0.9518551135996377,
+    "threshold": 0.008916822763364253,
+    "fit_seconds": 15.340075799999795,
+    "average_precision": 0.9176265464268093,
+    "roc_auc": 0.9982744509058967,
+    "precision": 0.30311862430778197,
+    "recall": 0.9696969696969697,
+    "f1": 0.4618629954479849,
+    "fpr": 0.008638411486088581,
+    "tn": 548792,
+    "fp": 4782,
+    "fn": 65,
+    "tp": 2080,
+    "model_only_p50_ms": 1.5594999999999999,
+    "model_only_p99_ms": 2.306353
+  }
+]

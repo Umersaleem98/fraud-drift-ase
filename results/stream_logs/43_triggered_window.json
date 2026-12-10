@@ -1,0 +1,34 @@
+{
+  "result": {
+    "seed": 43,
+    "policy": "triggered",
+    "detector": "window",
+    "rows": 120000,
+    "prevalence": 0.006333333333333333,
+    "label_delay_seconds": 60,
+    "postchange_AP": 0.16296506693073468,
+    "postchange_recall": 0.33433734939759036,
+    "alarms": 1,
+    "prechange_alarms": 0,
+    "candidate_starts": 1,
+    "promotions": 1,
+    "blocked_alarms": 0,
+    "first_alarm_delay_seconds": 590.0
+  },
+  "updates": [
+    {
+      "event": 44700,
+      "seconds": 0.006460900000092806,
+      "gain": 0.1613931214123514,
+      "promoted": true
+    }
+  ],
+  "alarms": [
+    {
+      "event": 42877,
+      "release_event": 44700,
+      "time_seconds": 1490.0
+    }
+  ],
+  "blocked": []
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+kaggle.json
+data/raw/
+predictions.csv
+results/*_predictions.csv
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*_Training_Guide.docx
